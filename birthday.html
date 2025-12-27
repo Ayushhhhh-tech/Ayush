@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Dear Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff4e8c, #ff9aa2);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+    text-align: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.22);
+    padding: 28px;
+    border-radius: 25px;
+    max-width: 92%;
+    width: 420px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+h1 { font-size: 28px; margin-bottom: 5px; }
+h2 { font-size: 20px; margin-bottom: 10px; }
+
+button {
+    margin-top: 10px;
+    padding: 14px 28px;
+    font-size: 17px;
+    border: none;
+    border-radius: 30px;
+    background: #ff2e63;
+    color: white;
+    cursor: pointer;
+}
+
+#typing {
+    margin-top: 18px;
+    font-size: 17px;
+    line-height: 1.6;
+    min-height: 160px;
+}
+
+/* Cake */
+.cake {
+    font-size: 60px;
+    margin-top: 12px;
+    display: none;
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -40px;
+    font-size: 26px;
+    animation: rise 6s linear infinite;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song" loop>
+    <source src="happybirthday.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>🎉 Happy Birthday 🎉</h1>
+    <h2>My Dear Love ❤️</h2>
+    <p>Tap the button for your surprise ✨</p>
+
+    <button onclick="startSurprise()">Start Surprise 🎁</button>
+
+    <div id="typing"></div>
+    <div class="cake" id="cake">🎂</div>
+</div>
+
+<script>
+const message =
+"Happy Birthday My Dear Love ❤️\n\n" +
+"You are not just my girlfriend,\n" +
+"you are my best friend too 💕\n\n" +
+"With you, every moment feels warm,\n" +
+"every smile feels special ✨\n\n" +
+"Thank you for understanding me,\n" +
+"supporting me, and being mine 💖\n\n" +
+"I’m really lucky to have you ❤️";
+
+let index = 0;
+
+function startSurprise() {
+    document.getElementById("song").play();
+    typeText();
+    createHearts();
+}
+
+function typeText() {
+    if (index < message.length) {
+        document.getElementById("typing").innerHTML +=
+            message.charAt(index) === "\n" ? "<br>" : message.charAt(index);
+        index++;
+        setTimeout(typeText, 45);
+    } else {
+        document.getElementById("cake").style.display = "block";
+    }
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 500);
+}
+</script>
+
+</body>
+</html>
